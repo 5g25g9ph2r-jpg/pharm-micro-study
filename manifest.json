@@ -1,0 +1,13 @@
+{
+  "name": "Учёба без перегруза — фармакология и микробиология",
+  "short_name": "Учёба",
+  "description": "Карточки и таксономия для спокойного повторения",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f4f8",
+  "theme_color": "#e9e7f4",
+  "icons": []
+}

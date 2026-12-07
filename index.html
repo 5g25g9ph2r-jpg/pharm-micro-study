@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9e7f4">
+<meta name="description" content="Спокойное приложение для повторения фармакологии и микробиологии">
+<link rel="manifest" href="./manifest.json">
+<title>Учёба без перегруза</title>
+<style>
+:root{--bg:#f5f4f8;--panel:#fff;--ink:#293246;--muted:#788196;--line:#e8e8ef;--accent:#788bb8;--accent2:#dce4f4;--green:#dcefe4;--red:#f7e1e2;--orange:#f8ead8;--blue:#e1ebf8;--shadow:0 8px 24px #30385a12}
+[data-theme="dark"]{--bg:#202431;--panel:#2b3140;--ink:#f0f1f7;--muted:#b0b7c8;--line:#41495a;--accent:#aab9e2;--accent2:#3d4964;--green:#304b40;--red:#553b43;--orange:#594936;--blue:#35485f;--shadow:0 8px 24px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+header{padding:18px 18px 10px;max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:20px;font-weight:800;letter-spacing:-.4px}.sub{color:var(--muted);font-size:13px}
+.iconbtn{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:15px;width:44px;height:44px;font-size:19px}
+main{max-width:760px;margin:auto;padding:8px 16px 30px}.screen{display:none}.screen.active{display:block}
+h1{font-size:25px;line-height:1.2;margin:12px 0 5px}h2{font-size:19px;margin:18px 0 10px}p{margin:6px 0}
+.hero{background:linear-gradient(135deg,#e9e8f6,#e2eee9);color:#293246;border-radius:26px;padding:20px;margin:12px 0 18px;box-shadow:var(--shadow)}
+[data-theme="dark"] .hero{background:linear-gradient(135deg,#3b4058,#34483f);color:#f4f3fa}
+.hero strong{font-size:28px}.progress{height:10px;background:#ffffffa8;border-radius:20px;overflow:hidden;margin:12px 0 7px}.progress span{display:block;height:100%;width:0;background:#8296bd;border-radius:20px;transition:width .35s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bigbtn{min-height:112px;text-align:left;border-radius:22px;padding:17px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow);border:1px solid var(--line);font-weight:750;font-size:18px}.bigbtn small{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:8px}.bigbtn.primary{background:#e5e9f6}.bigbtn.wide{grid-column:1/-1;min-height:78px;background:#e7f0e9}
+[data-theme="dark"] .bigbtn.primary{background:#39445d}[data-theme="dark"] .bigbtn.wide{background:#354a40}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}
+.muted{color:var(--muted);font-size:13px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}.day{background:var(--bg);border-radius:10px;text-align:center;padding:8px 2px;font-size:12px;color:var(--muted)}.day.done{background:var(--green);color:var(--ink);font-weight:800}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:var(--muted);border-radius:14px;padding:8px 10px;min-width:55px;font-size:11px}nav button span{display:block;font-size:20px;margin-bottom:1px}nav button.active{background:var(--accent2);color:var(--ink)}
+.action{background:var(--accent);color:white;border-radius:14px;padding:12px 16px;font-weight:700;min-height:46px}.secondary{background:var(--accent2);color:var(--ink)}.soft{background:var(--bg);color:var(--ink);border:1px solid var(--line)}.danger{background:var(--red);color:var(--ink)}.full{width:100%}
+input,textarea,select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:12px;margin:5px 0 12px;outline:none}textarea{min-height:78px;resize:vertical}label{display:block;font-size:13px;color:var(--muted);font-weight:650;margin-top:8px}
+.card-question{font-size:23px;font-weight:800;line-height:1.3;margin:10px 0 18px}.answer{display:none}.answer.show{display:block}.field{padding:11px 13px;border-radius:13px;margin:8px 0}.field b{display:block;font-size:12px;margin-bottom:3px}.mechanism{background:var(--blue)}.effects{background:var(--red)}.indications{background:var(--green)}.contra{background:var(--orange)}
+.rating{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.rating button{padding:13px 4px;border-radius:14px;background:var(--bg);color:var(--ink);font-weight:700;border:1px solid var(--line)}
+.tree-node{margin:7px 0;border-left:3px solid var(--node,#aab9d4);padding:4px 0 4px 10px}.tree-head{display:flex;align-items:center;gap:7px}.tree-toggle{background:var(--bg);color:var(--ink);border-radius:11px;padding:9px;flex:1;text-align:left}.tree-tools{display:flex;gap:4px}.tree-tools button{background:var(--bg);color:var(--muted);border-radius:9px;padding:8px}
+.hidden-name{filter:blur(6px);user-select:none}.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:var(--accent2);font-size:11px;color:var(--ink);margin-left:5px}
+.listitem{padding:12px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}
+.empty{text-align:center;padding:30px 12px;color:var(--muted)}.toast{position:fixed;left:16px;right:16px;bottom:90px;background:var(--ink);color:var(--panel);padding:14px 18px;border-radius:16px;text-align:center;z-index:10;box-shadow:var(--shadow);display:none}.toast.show{display:block;animation:pop .35s}@keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+.celebrate{animation:glow .8s ease-in-out 2}@keyframes glow{50%{transform:scale(1.025);box-shadow:0 0 0 8px #cce8d777}}
+img.preview{max-width:100%;max-height:230px;object-fit:contain;border-radius:15px;display:block;margin:10px auto}
+.smallbtn{padding:8px 10px;border-radius:11px;font-size:13px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}.bigbtn.wide{grid-column:auto}.bigbtn{min-height:130px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">🌿 Учёба без перегруза</div><div class="sub">Маленькие шаги каждый день</div></div><button class="iconbtn" id="themeBtn" aria-label="Сменить тему">☾</button></header>
+<main>
+<section id="home" class="screen active">
+ <div class="hero" id="dailyHero"><div class="sub">ТВОЙ ПРОГРЕСС СЕГОДНЯ</div><strong id="progressText">Сегодня выполнено 0 из 0</strong><div class="progress"><span id="progressBar"></span></div><div class="sub" id="encourage">Даже 5 минут имеют значение.</div></div>
+ <div class="grid">
+  <button class="bigbtn primary" onclick="openSubject('Фармакология')">💊 Фармакология<small id="pharmaCount">Карточки и классификация</small></button>
+  <button class="bigbtn primary" onclick="openSubject('Микробиология')">🦠 Микробиология<small id="microCount">Таксономия и карточки</small></button>
+  <button class="bigbtn wide" onclick="startStudy('today')">✨ Повторить сегодня<small id="dueCount">Карточки, которые ждут тебя</small></button>
+ </div>
+ <div class="panel"><div class="section-title"><h2 style="margin:0">Твоя серия 🌱</h2><span class="muted" id="streakText">0 дней подряд</span></div><div class="days" id="calendar"></div><p class="muted">Пропуски не обнуляют твой путь. Просто продолжай, когда будет удобно.</p></div>
+ <div class="panel"><div class="section-title"><b>Небольшое напоминание</b><span>📦</span></div><p class="muted">Раз в неделю сохраняй резервную копию через «Настройки → Экспорт».</p></div>
+</section>
+<section id="study" class="screen">
+ <div class="section-title"><div><h1 id="studyTitle">Повторение</h1><p class="muted" id="studyMeta"></p></div><button class="smallbtn soft" onclick="showScreen('home')">Закрыть</button></div>
+ <div class="panel" id="studyPanel"><div class="muted" id="cardCounter"></div><div class="card-question" id="question"></div><img id="studyImage" class="preview" hidden><div id="answer" class="answer"></div><button class="action full" id="revealBtn" onclick="revealAnswer()">Показать ответ</button><div class="rating" id="ratings" hidden><button onclick="rateCard('no')">Не знаю</button><button onclick="rateCard('maybe')">Сомневаюсь</button><button onclick="rateCard('yes')">Знаю ✓</button></div></div>
+ <button class="secondary full action" onclick="showScreen('home')">Вернуться на главную</button>
+</section>
+<section id="tree" class="screen">
+ <div class="section-title"><div><h1 id="treeTitle">Классификация</h1><p class="muted">Раскрывай уровни в своём темпе</p></div><button class="smallbtn action" onclick="addNode()">＋ Узел</button></div>
+ <div class="row"><button class="smallbtn secondary" id="quizTreeBtn" onclick="treeQuiz=!treeQuiz;renderTree()">🙈 Проверка: выкл.</button><button class="smallbtn soft" onclick="treeQuiz=false;renderTree()">Показать всё</button></div>
+ <div class="panel" id="treeContainer"></div>
+</section>
+<section id="cards" class="screen">
+ <h1>Мои карточки</h1><p class="muted">Создавай свои вопросы, добавляй схемы и мнемоники.</p>
+ <input id="searchInput" placeholder="🔎 Поиск по всем карточкам" oninput="renderCards()">
+ <div class="row"><button class="action" onclick="openEditor()">＋ Новая карточка</button><select id="filterSubject" onchange="renderCards()" style="width:auto;flex:1"><option value="">Все предметы</option><option>Фармакология</option><option>Микробиология</option><option>Свободная</option></select></div>
+ <div class="panel" id="cardList"></div>
+</section>
+<section id="settings" class="screen">
+ <h1>Настройки</h1>
+ <div class="panel"><label>Новых карточек в день</label><input id="dailyLimit" type="number" min="1" max="100" value="10"><button class="action full" onclick="saveSettings()">Сохранить</button></div>
+ <div class="panel"><h2>Резервная копия</h2><p class="muted">Сохрани все карточки, дерево, настройки и прикреплённые изображения в один JSON-файл.</p><button class="action full" onclick="exportData()">Экспорт JSON</button><label>Импорт резервной копии</label><input type="file" id="importFile" accept=".json,application/json"><button class="secondary action full" onclick="importData()">Импортировать файл</button></div>
+ <div class="panel"><h2>Внешний вид</h2><button class="secondary action full" onclick="toggleTheme()">Сменить светлую / тёмную тему</button></div>
+ <div class="panel"><h2>О приложении</h2><p class="muted">Данные хранятся только в этом браузере на этом устройстве. Не очищай данные сайта, пока не сделаешь экспорт.</p><p class="muted">Для офлайн-режима сначала открой приложение при подключённом интернете, чтобы оно сохранило файлы.</p></div>
+</section>
+<section id="editor" class="screen">
+ <div class="section-title"><h1 id="editorTitle">Новая карточка</h1><button class="smallbtn soft" onclick="showScreen('cards')">Отмена</button></div>
+ <form id="cardForm" onsubmit="saveCard(event)">
+ <input type="hidden" id="editId">
+ <label>Тип карточки</label><select id="cardType" onchange="renderEditorFields()"><option value="drug">Препарат</option><option value="microbe">Микроорганизм</option><option value="free">Свободная карточка</option></select>
+ <label>Предмет</label><select id="cardSubject"><option>Фармакология</option><option>Микробиология</option><option>Свободная</option></select>
+ <label>Название / вопрос</label><input id="cardName" required placeholder="Например, атенолол">
+ <div id="dynamicFields"></div>
+ <label>Картинка-схема или мнемоника</label><input id="cardImage" type="file" accept="image/*"><img id="editPreview" class="preview" hidden>
+ <p class="muted">Изображение автоматически уменьшается и хранится на устройстве.</p>
+ <button class="action full" type="submit">Сохранить карточку</button>
+ </form>
+</section>
+</main>
+<nav>
+ <button class="active" data-screen="home" onclick="showScreen('home')"><span>⌂</span>Главная</button>
+ <button data-screen="tree" onclick="showScreen('tree')"><span>🌳</span>Дерево</button>
+ <button data-screen="cards" onclick="showScreen('cards')"><span>▤</span>Карточки</button>
+ <button data-screen="settings" onclick="showScreen('settings')"><span>⚙</span>Настройки</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+/* Учебные данные и прогресс хранятся в localStorage, изображения — в IndexedDB. */
+const KEY='study_pwa_v1';
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+let data, imagesDB, currentDeck=[], currentIndex=0, currentCard=null, treeSubject='Фармакология', treeQuiz=false, revealed=false, editingImage=null;
+const sampleCards=[
+{id:'ex1',type:'drug',subject:'Фармакология',name:'Пропранолол',example:true,class:'Неселективный β-адреноблокатор',mechanism:'Блокирует β₁- и β₂-адренорецепторы; снижает ЧСС и сократимость миокарда.',indications:'Артериальная гипертензия, стенокардия, некоторые тахиаритмии, профилактика мигрени.',effects:'Брадикардия, гипотензия, бронхоспазм, утомляемость.',contra:'Бронхиальная астма, выраженная брадикардия, AV-блокада.'},
+{id:'ex2',type:'drug',subject:'Фармакология',name:'Атенолол',example:true,class:'Селективный β₁-адреноблокатор',mechanism:'Преимущественно блокирует β₁-рецепторы сердца; снижает ЧСС и потребность миокарда в кислороде.',indications:'Артериальная гипертензия, стенокардия, отдельные нарушения ритма.',effects:'Брадикардия, холодные конечности, слабость, гипотензия.',contra:'Выраженная брадикардия, AV-блокада высокой степени, декомпенсированная сердечная недостаточность.'},
+{id:'ex3',type:'drug',subject:'Фармакология',name:'Метопролол',example:true,class:'Селективный β₁-адреноблокатор',mechanism:'Конкурентно блокирует преимущественно β₁-адренорецепторы.',indications:'Артериальная гипертензия, стенокардия, контроль ЧСС, хроническая сердечная недостаточность (определённые формы).',effects:'Брадикардия, утомляемость, головокружение, нарушения сна.',contra:'Выраженная брадикардия, AV-блокада, кардиогенный шок.'},
+{id:'ex4',type:'drug',subject:'Фармакология',name:'Бисопролол',example:true,class:'Селективный β₁-адреноблокатор',mechanism:'Селективно блокирует β₁-рецепторы, уменьшая влияние симпатической нервной системы на сердце.',indications:'Артериальная гипертензия, ИБС, стабильная хроническая сердечная недостаточность.',effects:'Брадикардия, гипотензия, слабость, холодные конечности.',contra:'Острая декомпенсация сердечной недостаточности, выраженная брадикардия, AV-блокада.'},
+{id:'ex5',type:'drug',subject:'Фармакология',name:'Небиволол',example:true,class:'Селективный β₁-адреноблокатор',mechanism:'Селективно блокирует β₁-рецепторы; дополнительно способствует высвобождению NO и вазодилатации.',indications:'Артериальная гипертензия; хроническая сердечная недостаточность у отдельных пациентов.',effects:'Головная боль, головокружение, брадикардия, утомляемость.',contra:'Выраженная брадикардия, AV-блокада, тяжёлые нарушения периферического кровообращения.'},
+{id:'ex6',type:'microbe',subject:'Микробиология',name:'Staphylococcus aureus',example:true,taxonomy:'Домен Bacteria → тип Bacillota (Firmicutes) → род Staphylococcus → вид aureus',stain:'Грамположительные кокки, располагаются скоплениями («гроздьями»).',features:'Факультативный анаэроб, каталаза-положительный, коагулаза-положительный; возможны носительство и образование токсинов.',disease:'Гнойные инфекции кожи и мягких тканей, пневмония, бактериемия, пищевые токсикоинфекции.',treatment:'Выбор антибиотика зависит от чувствительности и локализации; учитывать риск MRSA.'},
+{id:'ex7',type:'microbe',subject:'Микробиология',name:'Escherichia coli',example:true,taxonomy:'Домен Bacteria → тип Pseudomonadota (Proteobacteria) → род Escherichia → вид coli',stain:'Грамотрицательная палочка; обычно подвижна благодаря жгутикам.',features:'Факультативный анаэроб, нормальный обитатель кишечника; отдельные патотипы обладают факторами вирулентности.',disease:'Инфекции мочевых путей, кишечные инфекции, сепсис и неонатальный менингит (отдельные штаммы).',treatment:'Зависит от очага, тяжести и антибиотикограммы; не все штаммы чувствительны к одним препаратам.'},
+{id:'ex8',type:'microbe',subject:'Микробиология',name:'Streptococcus pyogenes',example:true,taxonomy:'Домен Bacteria → тип Bacillota (Firmicutes) → род Streptococcus → вид pyogenes',stain:'Грамположительные кокки, цепочки; β-гемолиз на кровяном агаре.',features:'Группа А по Лэнсфилд; каталаза-отрицательный; важны М-белок и стрептолизины.',disease:'Фарингит, скарлатина, импетиго, рожистое воспаление; возможны постстрептококковые осложнения.',treatment:'При подтверждённых показаниях применяют β-лактамы; выбор и схема зависят от клинической ситуации.'}
+];
+const seedTree=[
+{id:'p1',subject:'Фармакология',name:'Адреноблокаторы',level:'Группа',color:'#9fb5d8',parent:null},
+{id:'p2',subject:'Фармакология',name:'β-адреноблокаторы',level:'Подгруппа',color:'#a9cdbb',parent:'p1'},
+...['Пропранолол','Атенолол','Метопролол','Бисопролол','Небиволол'].map((n,i)=>({id:'pd'+i,subject:'Фармакология',name:n,level:'Препарат',color:'#d7b6c8',parent:'p2'})),
+{id:'m1',subject:'Микробиология',name:'Bacteria',level:'Домен',color:'#9fb5d8',parent:null},
+{id:'m2',subject:'Микробиология',name:'Bacillota (Firmicutes)',level:'Тип',color:'#a9cdbb',parent:'m1'},
+{id:'m3',subject:'Микробиология',name:'Staphylococcus',level:'Род',color:'#d7b6c8',parent:'m2'},
+{id:'m4',subject:'Микробиология',name:'Staphylococcus aureus',level:'Вид',color:'#e4c69f',parent:'m3'},
+{id:'m5',subject:'Микробиология',name:'Pseudomonadota (Proteobacteria)',level:'Тип',color:'#a9cdbb',parent:'m1'},
+{id:'m6',subject:'Микробиология',name:'Escherichia',level:'Род',color:'#d7b6c8',parent:'m5'},
+{id:'m7',subject:'Микробиология',name:'Escherichia coli',level:'Вид',color:'#e4c69f',parent:'m6'},
+{id:'m8',subject:'Микробиология',name:'Streptococcus',level:'Род',color:'#d7b6c8',parent:'m2'},
+{id:'m9',subject:'Микробиология',name:'Streptococcus pyogenes',level:'Вид',color:'#e4c69f',parent:'m8'}
+];
+function load(){try{data=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!data)data={cards:sampleCards,tree:seedTree,settings:{limit:10,theme:'light'},stats:{done:{},lastActive:null}};data.cards??=[];data.tree??=seedTree;data.settings??={limit:10,theme:'light'};data.stats??={done:{}};save();document.documentElement.dataset.theme=data.settings.theme}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+function showScreen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));if(id==='home')renderHome();if(id==='cards')renderCards();if(id==='tree')renderTree();if(id==='settings')document.getElementById('dailyLimit').value=data.settings.limit}
+function openSubject(s){treeSubject=s;showScreen('tree');renderTree()}
+function renderHome(){let done=data.stats.done[today()]||0;let due=data.cards.filter(c=>!c.next||c.next<=today()).length;let fresh=data.cards.filter(c=>!c.seen).length;let n=Math.min(data.settings.limit,fresh)+data.cards.filter(c=>c.seen&&c.next&&c.next<=today()).length;let target=Math.max(1,Math.min(data.settings.limit,fresh)+data.cards.filter(c=>c.seen&&c.next&&c.next<=today()).length);document.getElementById('progressText').textContent=`Сегодня выполнено ${done} из ${target}`;document.getElementById('progressBar').style.width=Math.min(100,done/target*100)+'%';document.getElementById('dueCount').textContent=due?`${due} карточек готовы к повторению`:'На сегодня всё спокойно';document.getElementById('pharmaCount').textContent=data.cards.filter(c=>c.subject==='Фармакология').length+' карточек';document.getElementById('microCount').textContent=data.cards.filter(c=>c.subject==='Микробиология').length+' карточек';document.getElementById('encourage').textContent=done>=target?'Ты выполнила план. Горжусь твоим постоянством!':'Можно начать с одной карточки.';document.getElementById('dailyHero').classList.toggle('celebrate',done>=target);let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let k=d.toISOString().slice(0,10);days.push({k,label:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][d.getDay()],done:data.stats.done[k]>0})}document.getElementById('calendar').innerHTML=days.map(x=>`<div class="day ${x.done?'done':''}">${x.label}<br>${x.done?'✓':'·'}</div>`).join('');let streak=0;for(let i=0;i<365;i++){let d=new Date();d.setDate(d.getDate()-i);if(data.stats.done[d.toISOString().slice(0,10)]>0)streak++;else if(i>0)break}document.getElementById('streakText').textContent=streak+' '+(streak===1?'день':'дней')+' подряд'}
+function startStudy(mode,subject){let due=data.cards.filter(c=>(!subject||c.subject===subject)&&((c.next&&c.next<=today())||(!c.seen))).sort((a,b)=>(a.next||'').localeCompare(b.next||''));let newCards=due.filter(c=>!c.seen).slice(0,data.settings.limit);let old=due.filter(c=>c.seen);currentDeck=mode==='today'?[...old,...newCards]:due;if(!currentDeck.length){toast('Пока нет карточек для повторения 🌿');return}currentIndex=0;showScreen('study');showStudyCard()}
+function showStudyCard(){currentCard=currentDeck[currentIndex];revealed=false;document.getElementById('studyTitle').textContent=currentCard.subject||'Свободная карточка';document.getElementById('studyMeta').textContent='Спокойно вспомни ответ, не торопись';document.getElementById('cardCounter').textContent=`Карточка ${currentIndex+1} из ${currentDeck.length}`;document.getElementById('question').textContent=currentCard.type==='free'?currentCard.name:currentCard.name;document.getElementById('answer').innerHTML=answerHTML(currentCard);document.getElementById('answer').classList.remove('show');document.getElementById('revealBtn').hidden=false;document.getElementById('ratings').hidden=true;let img=document.getElementById('studyImage');getImage(currentCard.id).then(src=>{if(src){img.src=src;img.hidden=false}else img.hidden=true})}
+function answerHTML(c){if(c.type==='drug')return `<div class="field"><b>КЛАСС</b>${esc(c.class)}</div><div class="field mechanism"><b>МЕХАНИЗМ</b>${esc(c.mechanism)}</div><div class="field indications"><b>ПОКАЗАНИЯ</b>${esc(c.indications)}</div><div class="field effects"><b>ПОБОЧНЫЕ ЭФФЕКТЫ</b>${esc(c.effects)}</div><div class="field contra"><b>ПРОТИВОПОКАЗАНИЯ</b>${esc(c.contra)}</div>`;if(c.type==='microbe')return `<div class="field"><b>ТАКСОНОМИЯ</b>${esc(c.taxonomy)}</div><div class="field mechanism"><b>ОКРАСКА И ФОРМА</b>${esc(c.stain)}</div><div class="field indications"><b>ОСОБЕННОСТИ</b>${esc(c.features)}</div><div class="field effects"><b>ВЫЗЫВАЕТ</b>${esc(c.disease)}</div><div class="field contra"><b>ЛЕЧЕНИЕ</b>${esc(c.treatment)}</div>`;return `<div class="field indications">${esc(c.answer)}</div>`}
+function revealAnswer(){revealed=true;document.getElementById('answer').classList.add('show');document.getElementById('revealBtn').hidden=true;document.getElementById('ratings').hidden=false}
+function rateCard(r){let c=currentCard;c.seen=true;if(r==='no')c.next=today();if(r==='maybe'){c.next=addDays(today(),1);c.interval=1}if(r==='yes'){let steps=[1,3,7,14,30];let i=Math.max(0,steps.indexOf(c.interval||0));c.interval=steps[Math.min(i+1,steps.length-1)];c.next=addDays(today(),c.interval)}data.stats.done[today()]=(data.stats.done[today()]||0)+1;save();if(currentIndex<currentDeck.length-1){currentIndex++;showStudyCard()}else{toast('На сегодня достаточно. Ты молодец 🌷');showScreen('home')}}
+function addDays(date,n){let d=new Date(date+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+function renderTree(){document.getElementById('treeTitle').textContent=treeSubject==='Фармакология'?'Фармакология · классификация':'Микробиология · таксономия';document.getElementById('quizTreeBtn').textContent='🙈 Проверка: '+(treeQuiz?'вкл.':'выкл.');let nodes=data.tree.filter(n=>n.subject===treeSubject);let roots=nodes.filter(n=>!n.parent);document.getElementById('treeContainer').innerHTML=roots.length?roots.map(n=>nodeHTML(n,0)).join(''):'<div class="empty">Добавь первый узел дерева</div>'}
+function nodeHTML(n,depth){let children=data.tree.filter(x=>x.parent===n.id);let hidden=treeQuiz&&n.level!==(treeSubject==='Фармакология'?'Группа':'Домен');return `<div class="tree-node" style="--node:${n.color||'#aab9d4'}"><div class="tree-head"><button class="tree-toggle" onclick="toggleNode('${n.id}')"><span>${children.length?'▸':'•'}</span> <span class="${hidden?'hidden-name':''}" onclick="event.stopPropagation();this.classList.toggle('hidden-name')">${esc(n.name)}</span><span class="pill">${esc(n.level)}</span></button><div class="tree-tools"><button onclick="editNode('${n.id}')">✎</button><button onclick="deleteNode('${n.id}')">×</button></div></div><div id="children-${n.id}" style="display:none">${children.map(c=>nodeHTML(c,depth+1)).join('')}</div></div>`}
+function toggleNode(id){let e=document.getElementById('children-'+id);if(e)e.style.display=e.style.display==='none'?'block':'none'}
+function addNode(){nodeForm()}
+function editNode(id){let n=data.tree.find(x=>x.id===id);nodeForm(n)}
+function nodeForm(n){let name=prompt('Название узла:',n?.name||'');if(!name)return;let levels=treeSubject==='Фармакология'?['Группа','Подгруппа','Препарат']:['Домен','Тип','Род','Вид'];let level=prompt('Уровень ('+levels.join(', ')+'):',n?.level||levels[Math.min(1,levels.length-1)]);if(!level)return;if(n){n.name=name;n.level=level}else{let parents=data.tree.filter(x=>x.subject===treeSubject);let parent=prompt('ID родительского узла или оставь пустым для корневого. Доступные: '+parents.map(x=>x.name+' ['+x.id+']').join('; '),'');data.tree.push({id:uid(),subject:treeSubject,name,level,color:['#9fb5d8','#a9cdbb','#d7b6c8','#e4c69f'][Math.floor(Math.random()*4)],parent:parent||null})}save();renderTree()}
+function deleteNode(id){if(!confirm('Удалить узел и все вложенные узлы?'))return;let remove=[id];for(let i=0;i<remove.length;i++)data.tree.filter(n=>n.parent===remove[i]).forEach(n=>remove.push(n.id));data.tree=data.tree.filter(n=>!remove.includes(n.id));save();renderTree()}
+function renderCards(){let q=(document.getElementById('searchInput')?.value||'').toLowerCase(),f=document.getElementById('filterSubject')?.value||'';let a=data.cards.filter(c=>(!f||c.subject===f)&&JSON.stringify(c).toLowerCase().includes(q));document.getElementById('cardList').innerHTML=a.length?a.map(c=>`<div class="listitem"><div class="row between"><b>${esc(c.name)}</b><span class="pill">${esc(c.subject||'')}</span></div><div class="muted">${c.example?'Пример · можно удалить':'Моя карточка'} · ${c.seen?'есть повторение':'новая'}</div><div class="row" style="margin-top:8px"><button class="smallbtn secondary" onclick="startOne('${c.id}')">Учить</button><button class="smallbtn soft" onclick="editCard('${c.id}')">Изменить</button><button class="smallbtn danger" onclick="deleteCard('${c.id}')">Удалить</button></div></div>`).join(''):'<div class="empty">Ничего не найдено. Можно создать карточку ✨</div>'}
+function startOne(id){currentDeck=[data.cards.find(c=>c.id===id)];currentIndex=0;showScreen('study');showStudyCard()}
+function deleteCard(id){if(!confirm('Удалить эту карточку?'))return;data.cards=data.cards.filter(c=>c.id!==id);deleteImage(id);save();renderCards()}
+function openEditor(){document.getElementById('cardForm').reset();document.getElementById('editId').value='';document.getElementById('editorTitle').textContent='Новая карточка';editingImage=null;document.getElementById('editPreview').hidden=true;renderEditorFields();showScreen('editor')}
+function editCard(id){let c=data.cards.find(x=>x.id===id);openEditor();document.getElementById('editId').value=id;document.getElementById('editorTitle').textContent='Редактировать карточку';document.getElementById('cardType').value=c.type;document.getElementById('cardSubject').value=c.subject;document.getElementById('cardName').value=c.name;renderEditorFields();let fields=c.type==='drug'?['class','mechanism','indications','effects','contra']:c.type==='microbe'?['taxonomy','stain','features','disease','treatment']:['answer'];fields.forEach(k=>{let e=document.getElementById('f_'+k);if(e)e.value=c[k]||''});getImage(id).then(src=>{if(src){document.getElementById('editPreview').src=src;document.getElementById('editPreview').hidden=false;editingImage=src}})}
+function renderEditorFields(){let type=document.getElementById('cardType').value;let fields=type==='drug'?[['class','Класс'],['mechanism','Механизм действия'],['indications','Показания'],['effects','Побочные эффекты'],['contra','Противопоказания']]:type==='microbe'?[['taxonomy','Таксономия'],['stain','Окраска и форма'],['features','Особенности'],['disease','Какие болезни вызывает'],['treatment','Чем лечат (общие принципы)']]:[['answer','Ответ']];document.getElementById('dynamicFields').innerHTML=fields.map(([k,t])=>`<label>${t}</label><textarea id="f_${k}" placeholder="${t}"></textarea>`).join('')}
+async function saveCard(e){e.preventDefault();let id=document.getElementById('editId').value||uid(),type=document.getElementById('cardType').value,subject=document.getElementById('cardSubject').value,c={id,type,subject,name:document.getElementById('cardName').value.trim(),seen:false};let fields=type==='drug'?['class','mechanism','indications','effects','contra']:type==='microbe'?['taxonomy','stain','features','disease','treatment']:['answer'];fields.forEach(k=>c[k]=document.getElementById('f_'+k).value.trim());let old=data.cards.find(x=>x.id===id);if(old){c.seen=old.seen;c.next=old.next;c.interval=old.interval;c.example=old.example;Object.assign(old,c)}else data.cards.push(c);let file=document.getElementById('cardImage').files[0];if(file){let resized=await resizeImage(file);await putImage(id,resized)}save();toast('Карточка сохранена 🌿');showScreen('cards')}
+function saveSettings(){data.settings.limit=Math.max(1,Math.min(100,Number(document.getElementById('dailyLimit').value)||10));save();toast('Настройки сохранены')}
+function toggleTheme(){data.settings.theme=data.settings.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=data.settings.theme;save();document.getElementById('themeBtn').textContent=data.settings.theme==='dark'?'☀':'☾'}
+document.getElementById('themeBtn').onclick=toggleTheme;
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open('study-images',1);r.onupgradeneeded=()=>r.result.createObjectStore('images');r.onsuccess=()=>{imagesDB=r.result;res()};r.onerror=()=>rej(r.error)})}
+function putImage(id,blob){return new Promise((res,rej)=>{let t=imagesDB.transaction('images','readwrite');t.objectStore('images').put(blob,id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+function getImage(id){return new Promise(res=>{let t=imagesDB.transaction('images','readonly'),r=t.objectStore('images').get(id);r.onsuccess=()=>{if(!r.result){res(null);return}res(URL.createObjectURL(r.result))};r.onerror=()=>res(null)})}
+function deleteImage(id){let t=imagesDB.transaction('images','readwrite');t.objectStore('images').delete(id)}
+function resizeImage(file){return new Promise((res,rej)=>{let img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{let scale=Math.min(1,1200/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);canvas.toBlob(b=>{URL.revokeObjectURL(url);res(b)},'image/jpeg',.78)};img.onerror=rej;img.src=url})}
+async function exportData(){let imgs={};for(let c of data.cards){let blob=await new Promise(res=>{let r=imagesDB.transaction('images','readonly').objectStore('images').get(c.id);r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)});if(blob)imgs[c.id]=await blobToData(blob)}let payload={app:'study-pwa',version:1,exportedAt:new Date().toISOString(),data,images:imgs};let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='study-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);toast('Резервная копия готова')}
+function blobToData(blob){return new Promise(res=>{let r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(blob)})}
+async function importData(){let file=document.getElementById('importFile').files[0];if(!file){toast('Сначала выбери JSON-файл');return}try{let p=JSON.parse(await file.text());if(!p.data?.cards||!p.data?.tree)throw Error();if(!confirm('Импорт заменит текущие данные. Продолжить?'))return;data=p.data;for(let [id,url] of Object.entries(p.images||{})){let blob=await (await fetch(url)).blob();await putImage(id,blob)}save();showScreen('home');toast('Данные восстановлены')}catch(e){toast('Не удалось прочитать файл резервной копии')}}
+load();
+openDB().then(()=>{renderHome();renderCards();if(data.settings.theme==='dark')document.getElementById('themeBtn').textContent='☀'}).catch(()=>toast('Хранилище изображений недоступно'));
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.log('SW:',e)))}
+</script>
+</body></html>
